@@ -1,3 +1,6 @@
+from time import perf_counter
+import matplotlib.pyplot as plt
+
 def lerp(p0: tuple[float, float], p1: tuple[float, float], t: float)->tuple[float, float]:
     x0, y0 = p0
     x1, y1 = p1
@@ -16,19 +19,22 @@ def bezier_casteljau(p0: tuple[float, float], p1: tuple[float, float],
     r1=lerp(q1,q2,t)
     return r1
 
-import matplotlib.pyplot as plt
 
 if __name__ == "__main__":
-    kontrol_punkter = [(1,3),(4,1),(5,6),(7,8)]
 
-    antal_skridt = 50
+    kontrol_punkter = [(1,3),(4,1),(5,6)]
+
+    antal_skridt = 10000000
     kurve_x = []
     kurve_y = []
+    start = perf_counter()
     for i in range(antal_skridt+1):
         t=i / antal_skridt
         px,py=bezier_casteljau(kontrol_punkter[0],kontrol_punkter[1],kontrol_punkter[2], t)
         kurve_x.append(px)
         kurve_y.append(py)
+    end = perf_counter()
+    print(end-start)
 
 fig, ax = plt.subplots()
 
